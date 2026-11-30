@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_feria_read,feria lectura,model_gob_chajari_feria,group_feria_lectura,1,0,0,0
+access_feria_user,feria usuario,model_gob_chajari_feria,group_feria_usuario,1,1,1,0
+access_feria_admin,feria administrador,model_gob_chajari_feria,group_feria_admin,1,1,1,1
+access_emp_read,emprendimiento lectura,model_gob_chajari_emprendimiento,group_feria_lectura,1,0,0,0
+access_emp_user,emprendimiento usuario,model_gob_chajari_emprendimiento,group_feria_usuario,1,1,1,0
+access_emp_admin,emprendimiento administrador,model_gob_chajari_emprendimiento,group_feria_admin,1,1,1,1
+access_pago_read,pago lectura,model_gob_chajari_pago,group_feria_lectura,1,0,0,0
+access_pago_user,pago usuario,model_gob_chajari_pago,group_feria_usuario,1,1,1,0
+access_pago_admin,pago administrador,model_gob_chajari_pago,group_feria_admin,1,1,1,1
+access_config_settings_feria_admin,config.settings.feria.admin,base.model_res_config_settings,gob_chajari_gestion_ferias.group_feria_admin,1,1,1,1
+access_participacion_feria_lectura,gob.chajari.participacion.feria lectura,model_gob_chajari_participacion_feria,group_feria_lectura,1,0,0,0
+access_participacion_feria_usuario,gob.chajari.participacion.feria usuario,model_gob_chajari_participacion_feria,group_feria_usuario,1,1,1,0
+access_participacion_feria_admin,gob.chajari.participacion.feria admin,model_gob_chajari_participacion_feria,group_feria_admin,1,1,1,1
+access_feria_estadisticas_lectura,feria estadisticas lectura,model_gob_chajari_feria_estadisticas,group_feria_lectura,1,1,1,1

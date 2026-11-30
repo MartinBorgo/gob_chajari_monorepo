@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- VISTAS DE FERIA -->
+
+    <record id="view_feria_list" model="ir.ui.view">
+        <field name="name">gob.chajari.feria.list</field>
+        <field name="model">gob.chajari.feria</field>
+        <field name="arch" type="xml">
+            <list string="Ferias">
+                <field name="name"/>
+                <field name="tipo_feria"/>
+                <field name="date_begin"/>
+                <field name="date_end"/>
+                <field name="ubicacion"/>
+                <field name="estado"/>
+                <!--<field name="estado_sisa"/>-->
+                <field name="total_pagos"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_feria_form" model="ir.ui.view">
+        <field name="name">gob.chajari.feria.form</field>
+        <field name="model">gob.chajari.feria</field>
+        <field name="arch" type="xml">
+            <form string="Feria">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="tipo_feria"/>
+                            <field name="estado"/>
+                            <field name="ubicacion"/>
+                            <!--<field name="estado_sisa"/>-->
+                        </group>
+                        <group>
+                            <field name="date_begin"/>
+                            <field name="date_end"/>
+                            <field name="total_pagos" readonly="1"/>
+                            <field name="event_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Emprendimientos">
+                            <field name="participacion_ids">
+                                <list editable="bottom">
+                                    <field name="persona_id"/>
+                                    <field name="emprendimiento_id"/>
+                                    <field name="fecha_participacion"/>
+                                    <field name="estado"/>
+                                    <field name="observaciones"/>
+                                </list>
+                            </field>
+                        </page>
+                        <!--<page string="Emprendimientos">
+                            <field name="feria_emprendimientos">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="categoria"/>
+                                    <field name="persona_id"/>
+                                    <field name="telefono"/>
+                                    <field name="fecha_incorporacion"/>
+                                </list>
+                            </field>
+                        </page>-->
+
+                        <page string="Pagos">
+                            <field name="feria_pagos">
+                                <list editable="bottom">
+                                    <field name="fecha_pago"/>
+                                    <field name="partner_id"/>
+                                    <field name="monto"/>
+                                    <field name="observacion_pago"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Observaciones">
+                            <field name="observaciones_feria"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista calendario -->
+    <record id="view_feria_calendar" model="ir.ui.view">
+        <field name="name">gob.chajari.feria.calendar</field>
+        <field name="model">gob.chajari.feria</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendario de Ferias"
+                      date_start="date_begin"
+                      date_stop="date_end"
+                      color="tipo_feria">
+                <field name="name"/>
+                <field name="ubicacion"/>
+                <field name="estado"/>
+            </calendar>
+        </field>
+    </record>
+
+
+    <!-- VISTAS DE EMPRENDIMIENTO -->
+
+    <record id="view_emprendimiento_list" model="ir.ui.view">
+        <field name="name">gob.chajari.emprendimiento.list</field>
+        <field name="model">gob.chajari.emprendimiento</field>
+        <field name="arch" type="xml">
+            <list string="Emprendimientos">
+                <field name="name"/>
+                <field name="categoria"/>
+                <field name="persona_id"/>
+                <!--<field name="feria_id"/>-->
+                <field name="telefono"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_emprendimiento_form" model="ir.ui.view">
+        <field name="name">gob.chajari.emprendimiento.form</field>
+        <field name="model">gob.chajari.emprendimiento</field>
+        <field name="arch" type="xml">
+            <form string="Emprendimiento">
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <!--<field name="categoria"/>-->
+                            <field name="fecha_incorporacion"/>
+                            <field name="telefono"/>
+                        </group>
+                        <group>
+                            <field name="persona_id"/>
+                            <!--<field name="feriante_nuevo"/>-->
+                            <!--<field name="feria_id"/>-->
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="descripcion"/>
+                        <field name="observaciones_emp"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Historial de Ferias">
+
+                            <field name="participacion_ids"
+                                   nolabel="1"
+                                   context="{'default_emprendimiento_id': id}">
+
+                                <list string="Historial de participación">
+                                    <!--<field name="feria_id"/>-->
+                                    <field name="feria_tipo_feria"/>
+                                    <field name="fecha_participacion"/>
+                                    <field name="estado"/>
+                                    <field name="observaciones"/>
+                                </list>
+
+                                <form string="Ferias">
+                                    <sheet>
+                                        <group>
+                                            <field name="emprendimiento_id"/>
+                                            <field name="feria_id"/>
+                                            <field name="fecha_participacion"/>
+                                            <field name="estado"/>
+                                        </group>
+
+                                        <group>
+                                            <field name="observaciones"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+
+                            </field>
+
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+
+    <!-- VISTAS DE PERSONA -->
+
+    <record id="view_persona_list" model="ir.ui.view">
+        <field name="name">gob.chajari.persona.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Feriante">
+                <field name="name"/>
+                <field name="vat"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_persona_form" model="ir.ui.view">
+        <field name="name">gob.chajari.persona.form</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <form string="Feriante">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nombre y apellido"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="vat"/>
+                            <field name="street" string="Dirección"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="observaciones_persona"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Emprendimientos">
+                            <field name="emprendimiento_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="categoria"/>
+                                    <field name="fecha_incorporacion"/>
+                                    <field name="telefono"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Documentación">
+                            <group>
+                                <field name="dni_frente" widget="image"/>
+                                <field name="dni_dorso" widget="image"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <!-- VISTAS DE PAGOS -->
+
+    <record id="view_pago_list" model="ir.ui.view">
+        <field name="name">gob.chajari.pago.list</field>
+        <field name="model">gob.chajari.pago</field>
+        <field name="arch" type="xml">
+            <list string="Pagos">
+                <field name="fecha_pago"/>
+                <field name="feria_id"/>
+                <field name="estado_sisa"/>
+                <field name="partner_id"/>
+                <field name="monto"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pago_form" model="ir.ui.view">
+        <field name="name">gob.chajari.pago.form</field>
+        <field name="model">gob.chajari.pago</field>
+        <field name="arch" type="xml">
+            <form string="Pago">
+                <sheet>
+                    <group>
+                        <field name="feria_id"/>
+                        <field name="partner_id"/>
+                        <field name="monto"/>
+                        <field name="fecha_pago"/>
+                        <field name="estado_sisa"/>
+                        <!--<field name="taza_sisa" readonly="1"/>-->
+                        <field name="observacion_pago"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <!-- VISTAS DE ESTADISTICAS -->
+
+    <record id="view_feria_graph" model="ir.ui.view">
+        <field name="name">gob.chajari.feria.graph</field>
+        <field name="model">gob.chajari.feria</field>
+        <field name="arch" type="xml">
+            <graph string="Estadísticas de Ferias" type="bar">
+                <field name="tipo_feria" type="row"/>
+                <field name="total_pagos" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_feria_pivot" model="ir.ui.view">
+        <field name="name">gob.chajari.feria.pivot</field>
+        <field name="model">gob.chajari.feria</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de Ferias">
+                <field name="tipo_feria" type="row"/>
+                <field name="estado" type="col"/>
+                <field name="total_pagos" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+
+    <!-- ACCIONES -->
+
+    <!-- Acción principal Feria: abre lista y formulario -->
+    <record id="action_ferias" model="ir.actions.act_window">
+        <field name="name">Ferias</field>
+        <field name="res_model">gob.chajari.feria</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Acción independiente para calendario -->
+    <record id="action_feria_calendar" model="ir.actions.act_window">
+        <field name="name">Calendario de Ferias</field>
+        <field name="res_model">gob.chajari.feria</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="view_id" ref="view_feria_calendar"/>
+    </record>
+
+    <!-- Acción Emprendimientos -->
+    <record id="action_emprendimientos" model="ir.actions.act_window">
+        <field name="name">Emprendimientos</field>
+        <field name="res_model">gob.chajari.emprendimiento</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Acción Personas -->
+    <record id="action_personas" model="ir.actions.act_window">
+        <field name="name">Personas</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+         <field name="view_ids"
+           eval="[(5, 0, 0),
+                  (0, 0, {'view_mode': 'list', 'view_id': ref('view_persona_list')}),
+                  (0, 0, {'view_mode': 'form', 'view_id': ref('view_persona_form')})]"/>
+        <!--<field name="domain">[('emprendimiento_ids', '!=', False)]</field>-->
+    </record>
+
+    <!-- Acción Pagos -->
+    <record id="action_pagos" model="ir.actions.act_window">
+        <field name="name">Pagos</field>
+        <field name="res_model">gob.chajari.pago</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Acción Estadísticas -->
+    <record id="action_feria_statistics" model="ir.actions.act_window">
+        <field name="name">Estadísticas de Ferias</field>
+        <field name="res_model">gob.chajari.feria.estadisticas</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+
+
+
+    <!-- MENUS -->
+
+    <menuitem
+        id="menu_gestion_ferias_root"
+        name="Administración de Ferias"
+        sequence="35"
+        groups="group_feria_lectura,group_feria_usuario,group_feria_admin"
+    />
+
+    <!-- Ferias -->
+    <!--<menuitem
+        id="menu_ferias"
+        name="Ferias"
+        parent="menu_gestion_ferias_root"
+        sequence="10"
+    />-->
+
+    <menuitem
+        id="menu_feria"
+        name="Feria"
+        parent="menu_gestion_ferias_root"
+        action="action_ferias"
+        sequence="1"
+    />
+
+    <menuitem
+        id="menu_emprendimientos"
+        name="Emprendimiento"
+        parent="menu_gestion_ferias_root"
+        action="action_emprendimientos"
+        sequence="2"
+    />
+
+    <menuitem
+        id="menu_personas"
+        name="Feriantes"
+        parent="menu_gestion_ferias_root"
+        action="action_personas"
+        sequence="3"
+    />
+
+    <!-- Calendario al mismo nivel que Ferias -->
+    <menuitem
+        id="menu_calendario_ferias"
+        name="Calendario"
+        parent="menu_gestion_ferias_root"
+        action="action_feria_calendar"
+        sequence="5"
+    />
+
+    <!-- Estadísticas al mismo nivel -->
+    <menuitem
+        id="menu_estadisticas_ferias"
+        name="Estadísticas"
+        parent="menu_gestion_ferias_root"
+        action="action_feria_statistics"
+        sequence="6"
+    />
+
+    <!-- Configuración -->
+    <!--<menuitem
+        id="menu_configuracion_ferias"
+        name="Configuración"
+        parent="menu_gestion_ferias_root"
+        sequence="40"
+    />-->
+
+    <menuitem
+        id="menu_pagos"
+        name="Pagos"
+        parent="menu_gestion_ferias_root"
+        action="action_pagos"
+        sequence="4"
+    />
+
+    <!--<menuitem
+    id="menu_tasa_sisa"
+    name="Tasa SISA"
+    parent="menu_configuracion_ferias"
+    action="action_configuracion_ferias"
+    sequence="20"
+    groups="gob_chajari_gestion_ferias.group_feria_admin"
+    />-->
+
+</odoo>

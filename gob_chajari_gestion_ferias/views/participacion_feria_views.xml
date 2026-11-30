@@ -1,0 +1,60 @@
+<odoo>
+
+    <record id="view_participacion_feria_list" model="ir.ui.view">
+        <field name="name">gob.chajari.participacion.feria.list</field>
+        <field name="model">gob.chajari.participacion.feria</field>
+        <field name="arch" type="xml">
+            <list string="Participaciones en Ferias">
+                <field name="emprendimiento_id"/>
+                <field name="feria_id"/>
+                <field name="fecha_participacion"/>
+                <field name="estado"/>
+                <field name="cantidad_pagos"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_participacion_feria_form" model="ir.ui.view">
+        <field name="name">gob.chajari.participacion.feria.form</field>
+        <field name="model">gob.chajari.participacion.feria</field>
+        <field name="arch" type="xml">
+            <form string="Participación en Feria">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="emprendimiento_id"/>
+                            <field name="feria_id"/>
+                        </group>
+                        <group>
+                            <field name="fecha_participacion"/>
+                            <field name="estado"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="observaciones"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Pagos realizados">
+                            <field name="pago_ids">
+                                <list>
+                                    <field name="fecha_pago"/>
+                                    <field name="monto"/>
+                                    <field name="taza_sisa"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_participaciones_feria" model="ir.actions.act_window">
+        <field name="name">Participaciones en Ferias</field>
+        <field name="res_model">gob.chajari.participacion.feria</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

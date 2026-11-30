@@ -1,0 +1,81 @@
+<!--<odoo>
+
+
+    <record id="view_configuracion_ferias_form" model="ir.ui.view">
+        <field name="name">configuracion.ferias.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Configuración de Ferias">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Configuración de Ferias</h1>
+                    </div>
+
+                    <group string="Configuración SISA">
+                        <field name="taza_sisa"/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="execute"
+                            string="Guardar"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancelar"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_configuracion_ferias" model="ir.actions.act_window">
+        <field name="name">Tasa SISA</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_configuracion_ferias_form"/>
+        <field name="target">current</field>
+        <field name="context">{'module': 'gob_chajari_gestion_ferias'}</field>
+    </record>
+
+</odoo>-->
+
+<odoo>
+    <record id="view_configuracion_ferias_form" model="ir.ui.view">
+        <field name="name">configuracion.ferias.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Configuración de Ferias">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Configuración de Ferias</h1>
+                    </div>
+
+                    <group string="Configuración SISA">
+                        <field name="taza_sisa"/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="execute"
+                            string="Guardar"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancelar"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_configuracion_ferias" model="ir.actions.act_window">
+        <field name="name">Tasa SISA</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_configuracion_ferias_form"/>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

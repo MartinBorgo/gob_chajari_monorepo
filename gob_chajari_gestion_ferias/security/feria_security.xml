@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Categoría de privilegios -->
+    <record id="privilege_gestion_ferias" model="res.groups.privilege">
+        <field name="name">Administración de Ferias</field>
+        <field name="sequence">35</field>
+        <field name="category_id" ref="base.module_category_services"/>
+    </record>
+
+    <!-- Grupo de solo lectura -->
+    <record id="group_feria_lectura" model="res.groups">
+        <field name="name">Ferias - Solo lectura</field>
+        <field name="privilege_id" ref="privilege_gestion_ferias"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Grupo usuario -->
+    <record id="group_feria_usuario" model="res.groups">
+        <field name="name">Ferias - Usuario</field>
+        <field name="privilege_id" ref="privilege_gestion_ferias"/>
+        <field name="implied_ids" eval="[(4, ref('group_feria_lectura'))]"/>
+    </record>
+
+    <!-- Grupo administrador -->
+    <record id="group_feria_admin" model="res.groups">
+        <field name="name">Ferias - Administrador</field>
+        <field name="privilege_id" ref="privilege_gestion_ferias"/>
+        <field name="implied_ids" eval="[(4, ref('group_feria_usuario'))]"/>
+    </record>
+
+</odoo>
